@@ -1,11 +1,30 @@
 import React from 'react'
-import { StyleSheet, View } from 'react-native'
+import { FlatList, ScrollView, StyleSheet, View } from 'react-native'
+import { TaskItem } from '../components/TaskItem'
+import { Button } from '../components/Button'
+import { useTasks } from '../services/tasksContext'
+import { SafeAreaView } from 'react-native-safe-area-context'
+
 
 export default function HomeScreen({ navigation }) {
+  const { tasks } = useTasks()
+
   return (
-    <View style={styles.container}>
-      {/* Here add your Code for Task List and button to navigate to add new tasks, also remember todo's should be able to be deleted. */}
-    </View>
+      <View style={styles.container}>
+        <Button onPress={() => navigation.navigate('AddTask')} label="Add new task" />
+
+        <ScrollView>
+          {tasks.map((task) => (
+            <TaskItem title={task.title} completed={task.completed} id={task.id} key={task.id} />
+          ))}
+        </ScrollView>
+
+        {/* <FlatList
+          data={tasks}
+          renderItem={({item}) => <TaskItem title={item.title} completed={item.completed} id={item.id} />}
+          keyExtractor={item => item.id}
+        /> */}
+      </View>
   )
 }
 
